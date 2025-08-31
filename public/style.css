@@ -1,0 +1,77 @@
+.container {
+    display: grid; /* A grid elrendezés lehetővé teszi, hogy a mezők rácsban helyezkedjenek el. */
+    width: 605px;
+    height: 605px; /* Fix méretű játéktábla. 5×5 mező, mindegyik kb. 120px, plusz a keretek miatt 117px-es gombok. */
+    grid-template-columns: 120px 120px 120px 120px 120px;  
+    grid-template-rows: 120px 120px 120px 120px 120px;  /* - 5 oszlop és 5 sor, mindegyik 120px magas/széles. */
+    gap: 0px; /* Nincs térköz a mezők között. */
+  }
+
+#ujrainditas {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer; /* - A gomb kap egy kis margót felül, kényelmes méretű paddinget, 
+  jól olvasható betűméretet, és pointer kurzort, hogy kattinthatónak tűnjön. */
+}
+
+
+.button {
+  border: 1px solid #000;
+  background-color: lightblue; /* - Fekete keret, világoskék háttér. */
+  width: 117px; /* - A mezők mérete kicsit kisebb, mint a grid cellák, hogy legyen hely a keretnek. */
+  height: 117px;
+  font-size: 72px;               /* Nagyobb betűméret */
+  font-weight: bold;             /* vastag betű */
+  text-align: center;            /* Vízszintes középre */
+  display: flex;                 /* Rugalmas dobozmodell */
+  justify-content: center;      /* Vízszintesen középre */
+  align-items: center;          /* Függőlegesen középre */
+  user-select: none;            /* Ne lehessen kijelölni */
+  cursor: pointer;              /* katinnthatónak tűnik */
+}
+
+.button:hover {
+    border: 1px dotted #666;
+  } /* Ha az egér fölé kerül, a keret szaggatott és szürke lesz — vizuális visszajelzés. */
+
+#gyozelem-effekt {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%); /* A győzelmi szöveg középre kerül, kb. a képernyő felső harmadába. */  
+  font-size: 3em;
+  padding: 1em 2em;
+  color: #fff; /* Nagy betűméret, fehér szöveg, kényelmes belső térköz */
+  background: linear-gradient(135deg, #38ef7d, #11998e);
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5); /*Szép színátmenetes háttér, lekerekített sarkok, árnyék — modern megjelenés*/
+  animation: popup 1s ease, pulse 1.5s infinite ease-in-out;
+  z-index: 1000; /*Két animáció egyszerre: megjelenés (popup), pulzálás (pulse). 
+  A z-index biztosítja, hogy minden fölött látszódjon. */
+}
+
+.rejtes {
+  display: none; /* Ezzel tudod eltüntetni a győzelmi effektet, ha nincs rá szükség */
+}
+
+@keyframes popup {
+  from { transform: translateX(-50%) scale(0); opacity: 0; }
+  to   { transform: translateX(-50%) scale(1); opacity: 1; }
+} /* - A győzelmi szöveg „kinő” a semmiből, és fokozatosan válik láthatóvá. */
+
+@keyframes pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50%      { transform: translateX(-50%) scale(1.05); }
+} /* A győzelmi szöveg kicsit „lélegzik” — finoman növekszik és visszazsugorodik */
+
+
+@keyframes villan {
+  0%, 100% { background-color: lightblue; }
+  50%      { background-color: gold; }
+} /* A mező háttérszíne váltakozik világoskék és arany között — figyelemfelkeltő  */
+
+.villogas {
+  animation: villan 0.6s ease-in-out;
+  animation-iteration-count: 5;
+} /* - A mező 5-ször villog, amikor győztesként ki van emelve */
